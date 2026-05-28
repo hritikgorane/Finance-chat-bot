@@ -1,0 +1,19 @@
+{
+  "default": {
+    "created": "2026-04-11T10:08:57.069976",
+    "files": [
+      {
+        "filename": "Meta.pdf",
+        "upload_time": "2026-04-11T10:08:57.070956",
+        "chunk_count": 46,
+        "session_id": "default"
+      },
+      {
+        "filename": "Meta.pdf",
+        "upload_time": "2026-04-11T10:10:34.158156",
+        "chunk_count": 46,
+        "session_id": "default"
+      }
+    ]
+  }
+}

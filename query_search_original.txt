@@ -1,0 +1,24 @@
+from sentence_transformers import SentenceTransformer
+from pinecone import Pinecone
+from config import PINECONE_API_KEY, PINECONE_INDEX_NAME
+
+model = SentenceTransformer("BAAI/bge-large-en-v1.5")
+
+pc = Pinecone(api_key=PINECONE_API_KEY)
+index = pc.Index(PINECONE_INDEX_NAME)
+
+
+def search_docs(query, doc_id, top_k=5):
+
+    query_embedding = model.encode(query).tolist()
+
+    results = index.query(
+        vector=query_embedding,
+        top_k=top_k,
+        include_metadata=True,
+        filter={"doc_id": doc_id}
+    )
+
+    docs = [match["metadata"]["text"] for match in results["matches"]]
+
+    return docs 

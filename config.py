@@ -1,0 +1,9 @@
+import os
+
+PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
+PINECONE_INDEX_NAME = "rag-index"
+
+EMBED_MODEL = "BAAI/bge-large-en-v1.5"
+
+CHUNK_SIZE = 500
+CHUNK_OVERLAP = 50
